@@ -137,7 +137,7 @@ Contributions are welcome! Here's how to help:
 
 ### Adding Missing Additives
 1. Find a reliable source (E-number database, manufacturer info)
-2. Add entry to the correct category in `index.html`
+2. Add entry to the correct category in `vegan-additives-checker.html`
 3. Include translations for all three languages
 4. Submit a pull request with sources
 
