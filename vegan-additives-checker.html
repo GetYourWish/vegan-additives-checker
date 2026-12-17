@@ -618,6 +618,83 @@
     [data-lang="ar"] textarea {
       direction: rtl;
     }
+
+    /* Accessibility helpers */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    button:focus-visible,
+    .btn:focus-visible,
+    .settings-toggle:focus-visible,
+    .clear-btn:focus-visible,
+    .action-btn:focus-visible {
+      outline: 3px solid var(--accent-color);
+      outline-offset: 2px;
+    }
+
+    textarea:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 1px;
+    }
+
+    /* Scanner actions */
+    .scanner-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .action-btn {
+      background: transparent;
+      border: 1px solid var(--accent-color);
+      color: var(--accent-color);
+      padding: 4px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      background: var(--accent-color);
+      color: var(--accent-text);
+    }
+
+    /* Toast notifications */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 20px);
+      background: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid var(--accent-color);
+      border-radius: 10px;
+      padding: 10px 18px;
+      box-shadow: 0 6px 20px var(--shadow);
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1000;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
   </style>
 </head>
 <body data-lang="en" class="theme-dark">
@@ -665,34 +742,34 @@
       <h1 class="fr-only">🐰 Vérificateur d'Additifs Vegan</h1>
       <h1 class="ar-only">🐰 مدقق المكونات النباتية</h1>
 
-      <button class="settings-toggle" onclick="toggleSettings()">
+      <button class="settings-toggle" type="button" onclick="toggleSettings()" aria-expanded="false" aria-controls="settingsPanel">
         <span class="en-only">⚙️ Settings</span>
         <span class="fr-only">⚙️ Paramètres</span>
         <span class="ar-only">⚙️ الإعدادات</span>
       </button>
 
-      <div class="settings-panel" id="settingsPanel">
+      <div class="settings-panel" id="settingsPanel" role="region" aria-label="Settings">
         <div class="settings-grid">
           <div class="setting-group">
-            <h3 class="en-only">Language</h3>
+            <h3 class="en-only" id="languageHeading">Language</h3>
             <h3 class="fr-only">Langue</h3>
             <h3 class="ar-only">اللغة</h3>
-            <div class="btn-group">
-              <button class="btn" onclick="setLanguage('en')">English</button>
-              <button class="btn" onclick="setLanguage('fr')">Français</button>
-              <button class="btn" onclick="setLanguage('ar')">العربية</button>
+            <div class="btn-group" role="group" aria-labelledby="languageHeading">
+              <button class="btn" type="button" data-lang="en" onclick="setLanguage('en')" aria-pressed="false">English</button>
+              <button class="btn" type="button" data-lang="fr" onclick="setLanguage('fr')" aria-pressed="false">Français</button>
+              <button class="btn" type="button" data-lang="ar" onclick="setLanguage('ar')" aria-pressed="false">العربية</button>
             </div>
           </div>
           <div class="setting-group">
-            <h3 class="en-only">Theme</h3>
+            <h3 class="en-only" id="themeHeading">Theme</h3>
             <h3 class="fr-only">Thème</h3>
             <h3 class="ar-only">المظهر</h3>
-            <div class="btn-group">
-              <button class="btn" onclick="setTheme('theme-dark')">🌙 Dark</button>
-              <button class="btn" onclick="setTheme('theme-light')">☀️ Light</button>
-              <button class="btn" onclick="setTheme('theme-vegan')">🌱 Vegan</button>
-              <button class="btn" onclick="setTheme('theme-navy')">⚓ Navy</button>
-              <button class="btn" onclick="setTheme('theme-rose')">🌸 Rose</button>
+            <div class="btn-group" role="group" aria-labelledby="themeHeading">
+              <button class="btn" type="button" data-theme="theme-dark" onclick="setTheme('theme-dark')" aria-pressed="false"><span class="en-only">🌙 Dark</span><span class="fr-only">🌙 Sombre</span><span class="ar-only">🌙 داكن</span></button>
+              <button class="btn" type="button" data-theme="theme-light" onclick="setTheme('theme-light')" aria-pressed="false"><span class="en-only">☀️ Light</span><span class="fr-only">☀️ Clair</span><span class="ar-only">☀️ فاتح</span></button>
+              <button class="btn" type="button" data-theme="theme-vegan" onclick="setTheme('theme-vegan')" aria-pressed="false"><span class="en-only">🌱 Vegan</span><span class="fr-only">🌱 Végétal</span><span class="ar-only">🌱 نباتي</span></button>
+              <button class="btn" type="button" data-theme="theme-navy" onclick="setTheme('theme-navy')" aria-pressed="false"><span class="en-only">⚓ Navy</span><span class="fr-only">⚓ Marine</span><span class="ar-only">⚓ كحلي</span></button>
+              <button class="btn" type="button" data-theme="theme-rose" onclick="setTheme('theme-rose')" aria-pressed="false"><span class="en-only">🌸 Rose</span><span class="fr-only">🌸 Rose</span><span class="ar-only">🌸 وردي</span></button>
             </div>
           </div>
         </div>
@@ -700,8 +777,8 @@
     </header>
 
     <!-- Status Banner -->
-    <div class="status-banner" id="statusBanner">
-      <span class="status-icon" id="statusIcon"></span>
+    <div class="status-banner" id="statusBanner" role="status" aria-live="polite" aria-atomic="true">
+      <span class="status-icon" id="statusIcon" aria-hidden="true"></span>
       <div class="status-text">
         <div class="status-main" id="statusMain"></div>
         <div class="status-confidence" id="statusConfidence"></div>
@@ -712,7 +789,7 @@
     <!-- Compact Scanner -->
     <div class="scanner-section">
       <div class="scanner-header">
-        <div class="scanner-title">
+        <div class="scanner-title" id="scannerTitle">
           <span class="en-only">📋 Paste Ingredients</span>
           <span class="fr-only">📋 Coller les Ingrédients</span>
           <span class="ar-only">📋 لصق المكونات</span>
@@ -722,31 +799,45 @@
       <textarea 
         id="ingredientsInput" 
         placeholder="Paste ingredients here..."
+        aria-labelledby="scannerTitle"
+        aria-describedby="scannerHint"
       ></textarea>
       
       <div class="scanner-footer">
-        <div class="scanner-hint">
+        <div class="scanner-hint" id="scannerHint">
           <span class="en-only">💡 Tip: Use your phone's camera to copy text from labels</span>
           <span class="fr-only">💡 Astuce: Utilisez l'appareil photo pour copier le texte</span>
           <span class="ar-only">💡 تلميح: استخدم كاميرا الهاتف لنسخ النص من الملصقات</span>
         </div>
-        <button class="clear-btn" onclick="clearScanner()">
-          <span class="en-only">Clear</span>
-          <span class="fr-only">Effacer</span>
-          <span class="ar-only">مسح</span>
-        </button>
+        <div class="scanner-actions">
+          <button class="action-btn" type="button" onclick="copyResults()">
+            <span class="en-only">📋 Copy Results</span>
+            <span class="fr-only">📋 Copier les résultats</span>
+            <span class="ar-only">📋 نسخ النتائج</span>
+          </button>
+          <button class="action-btn" type="button" onclick="shareResults()">
+            <span class="en-only">📤 Share</span>
+            <span class="fr-only">📤 Partager</span>
+            <span class="ar-only">📤 مشاركة</span>
+          </button>
+          <button class="clear-btn" type="button" onclick="clearScanner()">
+            <span class="en-only">Clear</span>
+            <span class="fr-only">Effacer</span>
+            <span class="ar-only">مسح</span>
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- RED CATEGORY -->
-    <section class="category red">
-      <div class="category-header">
+    <section class="category red" aria-labelledby="redCategoryHeader">
+      <div class="category-header" id="redCategoryHeader">
         <span class="en-only">1. Definitely Animal (Avoid)</span>
         <span class="fr-only">1. Définitivement Animal (À éviter)</span>
         <span class="ar-only">1. حيواني بالتأكيد (تجنب)</span>
       </div>
-      <div class="category-body">
-        <div class="additive" data-category="red" data-search="E120 E 120 E-120 carmine cochineal natural red 4 الكارمين القرمزي">
+      <div class="category-body" role="list">
+        <div class="additive" role="listitem" data-category="red" data-search="E120|E 120|E-120|carmine|cochineal|natural red 4|الكارمين|القرمزي">
           <span class="code">E120</span>
           <span class="name en-only">Carmine / Cochineal / Natural Red 4</span>
           <span class="name fr-only">Carmin / Cochenille / Rouge Naturel 4</span>
@@ -755,8 +846,8 @@
           <span class="description fr-only">Coléoptères broyés. Colorant rouge dans bonbons, jus, cosmétiques.</span>
           <span class="description ar-only">حشرات مسحوقة. ملون أحمر في الحلوى، العصائر، مستحضرات التجميل.</span>
         </div>
-        <div class="additive" data-category="red" data-search="E441 E 441 E-441 gelatine gelatin gélatine الجيلاتين">
-          <span class="code">E441</span>
+        <div class="additive" role="listitem" data-category="red" data-search="E428|E 428|E-428|E441|E 441|E-441|gelatine|gelatin|gélatine|الجيلاتين">
+          <span class="code">E428 / E441</span>
           <span class="name en-only">Gelatine / Gelatin</span>
           <span class="name fr-only">Gélatine</span>
           <span class="name ar-only">الجيلاتين</span>
@@ -764,7 +855,16 @@
           <span class="description fr-only">Os, peau, tissus bouillis. Bonbons gélifiés, guimauves.</span>
           <span class="description ar-only">عظام، جلد، أنسجة مسلوقة. حلوى جيلي، مارشميلو.</span>
         </div>
-        <div class="additive" data-category="red" data-search="E904 E 904 E-904 shellac confectioner's glaze gomme laque الشيلاك">
+        <div class="additive" role="listitem" data-category="red" data-search="E542|E 542|E-542|bone phosphate|phosphate d'os|فوسفات العظام">
+          <span class="code">E542</span>
+          <span class="name en-only">Bone Phosphate</span>
+          <span class="name fr-only">Phosphate d'os</span>
+          <span class="name ar-only">فوسفات العظام</span>
+          <span class="description en-only">Derived from animal bones (often cattle or pig). Used as an anticaking agent.</span>
+          <span class="description fr-only">Dérivé d'os animaux (souvent bovins ou porcins). Utilisé comme agent antiagglomérant.</span>
+          <span class="description ar-only">مشتق من عظام الحيوانات (غالباً البقر أو الخنزير). يستخدم كمضاد للتكتل.</span>
+        </div>
+        <div class="additive" role="listitem" data-category="red" data-search="E904|E 904|E-904|shellac|confectioner's glaze|gomme laque|الشيلاك">
           <span class="code">E904</span>
           <span class="name en-only">Shellac / Confectioner's Glaze</span>
           <span class="name fr-only">Gomme laque / Glaçage confiseur</span>
@@ -773,7 +873,7 @@
           <span class="description fr-only">Sécrétions de punaise. Enrobage brillant bonbons, médicaments, fruits.</span>
           <span class="description ar-only">إفرازات حشرة. طلاء لامع على الحلوى، الأدوية، الفواكه.</span>
         </div>
-        <div class="additive" data-category="red" data-search="E901 E 901 E-901 beeswax cire d'abeille شمع العسل">
+        <div class="additive" role="listitem" data-category="red" data-search="E901|E 901|E-901|beeswax|cire d'abeille|شمع العسل">
           <span class="code">E901</span>
           <span class="name en-only">Beeswax</span>
           <span class="name fr-only">Cire d'abeille</span>
@@ -782,7 +882,7 @@
           <span class="description fr-only">Cire de rayon de miel. Enrobage bonbons, cire de fruits.</span>
           <span class="description ar-only">شمع أقراص العسل. طلاء الحلوى، شمع الفواكه.</span>
         </div>
-        <div class="additive" data-category="red" data-search="vitamin d3 cholecalciferol vitamine d3 cholécalciférol فيتامين د3">
+        <div class="additive" role="listitem" data-category="red" data-search="vitamin d3|vitamin d-3|cholecalciferol|vitamine d3|cholécalciférol|فيتامين د3">
           <span class="code">-</span>
           <span class="name en-only">Vitamin D3 / Cholecalciferol</span>
           <span class="name fr-only">Vitamine D3 / Cholécalciférol</span>
@@ -791,7 +891,7 @@
           <span class="description fr-only">Presque toujours de laine de mouton (lanoline). Rarement végétal sauf si spécifié.</span>
           <span class="description ar-only">تقريباً دائماً من صوف الأغنام. نادراً نباتي إلا إذا حدد.</span>
         </div>
-        <div class="additive" data-category="red" data-search="E913 E 913 E-913 lanolin wool grease lanoline gras de laine اللانولين">
+        <div class="additive" role="listitem" data-category="red" data-search="E913|E 913|E-913|lanolin|wool grease|lanoline|gras de laine|اللانولين">
           <span class="code">E913</span>
           <span class="name en-only">Lanolin / Wool grease</span>
           <span class="name fr-only">Lanoline / Gras de laine</span>
@@ -800,7 +900,7 @@
           <span class="description fr-only">Graisse de laine de mouton. Chewing-gum, source de vitamine D3.</span>
           <span class="description ar-only">دهن صوف الأغنام. يستخدم في العلكة، مصدر فيتامين د3.</span>
         </div>
-        <div class="additive" data-category="red" data-search="E966 E 966 E-966 lactitol لاكتيتول">
+        <div class="additive" role="listitem" data-category="red" data-search="E966|E 966|E-966|lactitol|لاكتيتول">
           <span class="code">E966</span>
           <span class="name en-only">Lactitol</span>
           <span class="name fr-only">Lactitol</span>
@@ -809,7 +909,7 @@
           <span class="description fr-only">Alcool de sucre dérivé du lactose.</span>
           <span class="description ar-only">كحول سكري مشتق من سكر الحليب.</span>
         </div>
-        <div class="additive" data-category="red" data-search="E1105 E 1105 E-1105 lysozyme ليزوزيم">
+        <div class="additive" role="listitem" data-category="red" data-search="E1105|E 1105|E-1105|lysozyme|ليزوزيم">
           <span class="code">E1105</span>
           <span class="name en-only">Lysozyme</span>
           <span class="name fr-only">Lysozyme</span>
@@ -818,7 +918,7 @@
           <span class="description fr-only">Protéine de blanc d'œuf. Conservateur dans fromages, vin.</span>
           <span class="description ar-only">بروتين من بياض البيض. حافظ في الجبن، النبيذ.</span>
         </div>
-        <div class="additive" data-category="red" data-search="E920 E 920 E-920 l-cysteine cysteine cystéine سيستين">
+        <div class="additive" role="listitem" data-category="red" data-search="E920|E 920|E-920|l-cysteine|cysteine|cystéine|سيستين">
           <span class="code">E920</span>
           <span class="name en-only">L-Cysteine (if not synthetic)</span>
           <span class="name fr-only">L-Cystéine (si non synthétique)</span>
@@ -827,7 +927,7 @@
           <span class="description fr-only">Souvent de cheveux humains, plumes de canard. Améliorant de pâte.</span>
           <span class="description ar-only">غالباً من شعر الإنسان، ريش البط. محسن للعجين.</span>
         </div>
-        <div class="additive" data-category="red" data-search="lard suet tallow saindoux suif gras de bœuf شحم الخنزير سمنة دهن">
+        <div class="additive" role="listitem" data-category="red" data-search="lard|suet|tallow|saindoux|suif|gras de bœuf|شحم الخنزير|سمنة|دهن">
           <span class="code">-</span>
           <span class="name en-only">Lard / Suet / Tallow</span>
           <span class="name fr-only">Saindoux / Suif / Gras de bœuf</span>
@@ -836,7 +936,7 @@
           <span class="description fr-only">Graisses animales. Gras de porc ou bœuf/mouton.</span>
           <span class="description ar-only">الدهون الحيوانية. دهن الخنزير أو البقر/الأغنام.</span>
         </div>
-        <div class="additive" data-category="red" data-search="rennet animal rennet présure caillette منفحة">
+        <div class="additive" role="listitem" data-category="red" data-search="rennet|animal rennet|présure|caillette|منفحة">
           <span class="code">-</span>
           <span class="name en-only">Rennet / Animal Rennet</span>
           <span class="name fr-only">Présure / Caillette</span>
@@ -849,14 +949,14 @@
     </section>
 
     <!-- ORANGE CATEGORY -->
-    <section class="category orange">
-      <div class="category-header">
+    <section class="category orange" aria-labelledby="orangeCategoryHeader">
+      <div class="category-header" id="orangeCategoryHeader">
         <span class="en-only">2. Sneaky Non-Vegan Names</span>
         <span class="fr-only">2. Noms Subtils Non-Végans</span>
         <span class="ar-only">2. أسماء غير نباتية مخفية</span>
       </div>
-      <div class="category-body">
-        <div class="additive" data-category="orange" data-search="casein caseinate caséine caséinate الكازين">
+      <div class="category-body" role="list">
+        <div class="additive" role="listitem" data-category="orange" data-search="casein|caseinate|caséine|caséinate|الكازين|الكازينات">
           <span class="code">-</span>
           <span class="name en-only">Casein / Caseinate</span>
           <span class="name fr-only">Caséine / Caséinate</span>
@@ -865,7 +965,7 @@
           <span class="description fr-only">Protéine de lait. Attention aux étiquettes 'sans lait'.</span>
           <span class="description ar-only">بروتين الحليب. احذر من الملصقات 'غير ألبان'.</span>
         </div>
-        <div class="additive" data-category="orange" data-search="whey lactose milk sugar lactosérum sucre de lait مصل اللبن لاكتوز">
+        <div class="additive" role="listitem" data-category="orange" data-search="whey|lactose|milk sugar|lactosérum|sucre de lait|مصل اللبن|لاكتوز">
           <span class="code">-</span>
           <span class="name en-only">Whey / Lactose / Milk Sugar</span>
           <span class="name fr-only">Lactosérum / Lactose / Sucre de lait</span>
@@ -874,7 +974,7 @@
           <span class="description fr-only">Sous-produits laitiers. Le lactosérum reste après le caillage.</span>
           <span class="description ar-only">منتجات ألبان ثانوية. مصل اللبن هو السائل المتبقي.</span>
         </div>
-        <div class="additive" data-category="orange" data-search="isinglass ichtyocolle إيسينجلاس">
+        <div class="additive" role="listitem" data-category="orange" data-search="isinglass|ichtyocolle|إيسينجلاس">
           <span class="code">-</span>
           <span class="name en-only">Isinglass</span>
           <span class="name fr-only">Ichtyocolle / Isinglass</span>
@@ -883,7 +983,7 @@
           <span class="description fr-only">Collagène de vessie de poisson. Clarifie bière et vin.</span>
           <span class="description ar-only">كولاجين مثانة السمك. يستخدم لتصفية البيرة والنبيذ.</span>
         </div>
-        <div class="additive" data-category="orange" data-search="castoreum castoréum كاستوريوم">
+        <div class="additive" role="listitem" data-category="orange" data-search="castoreum|castoréum|كاستوريوم">
           <span class="code">-</span>
           <span class="name en-only">Castoreum</span>
           <span class="name fr-only">Castoréum</span>
@@ -892,7 +992,7 @@
           <span class="description fr-only">Sécrétion de glande anale de castor. Listé comme 'arôme naturel'.</span>
           <span class="description ar-only">إفراز غدة شرجية القندس. مذكور ك 'نكهة طبيعية'.</span>
         </div>
-        <div class="additive" data-category="orange" data-search="omega-3 omega 3 dha epa fish oil algal algae أوميغا">
+        <div class="additive" role="listitem" data-category="orange" data-search="omega-3|omega 3|dha|epa|fish oil|algal|algae|أوميغا">
           <span class="code">-</span>
           <span class="name en-only">Omega-3 / DHA / EPA (unspecified)</span>
           <span class="name fr-only">Oméga-3 / DHA / EPA (non précisé)</span>
@@ -901,18 +1001,27 @@
           <span class="description fr-only">Habituellement huile de poisson sauf si 'algue'.</span>
           <span class="description ar-only">عادة زيت السمك إلا إذا حدد 'مشتق من الطحالب'.</span>
         </div>
+        <div class="additive" role="listitem" data-category="orange" data-search="chitosan|chitosane|الكيتوزان">
+          <span class="code">-</span>
+          <span class="name en-only">Chitosan</span>
+          <span class="name fr-only">Chitosane</span>
+          <span class="name ar-only">الكيتوزان</span>
+          <span class="description en-only">Derived from crustacean shells (shrimp, crab). Used in supplements and as a fruit coating.</span>
+          <span class="description fr-only">Dérivé de coquilles de crustacés (crevettes, crabes). Utilisé en compléments et enrobage de fruits.</span>
+          <span class="description ar-only">مشتق من قشور القشريات (الجمبري، السلطعون). يستخدم في المكملات وطلاء الفاكهة.</span>
+        </div>
       </div>
     </section>
 
     <!-- GREY CATEGORY -->
-    <section class="category grey">
-      <div class="category-header">
+    <section class="category grey" aria-labelledby="greyCategoryHeader">
+      <div class="category-header" id="greyCategoryHeader">
         <span class="en-only">3. Grey Area (Verify Source)</span>
         <span class="fr-only">3. Zone Grise (Vérifier la source)</span>
         <span class="ar-only">3. منطقة رمادية (تحقق من المصدر)</span>
       </div>
-      <div class="category-body">
-        <div class="additive" data-category="grey" data-search="E322 E 322 E-322 lecithins lécithines ليسيثين">
+      <div class="category-body" role="list">
+        <div class="additive" role="listitem" data-category="grey" data-search="E322|E 322|E-322|lecithins|lecithin|lécithines|lécithine|ليسيثين">
           <span class="code">E322</span>
           <span class="name en-only">Lecithins</span>
           <span class="name fr-only">Lécithines</span>
@@ -921,7 +1030,7 @@
           <span class="description fr-only">Généralement soja/tournesol mais peut être jaune d'œuf ou poisson.</span>
           <span class="description ar-only">عادة فول الصويا/عباد الشمس لكن قد يكون صفار البيض أو السمك.</span>
         </div>
-        <div class="additive" data-category="grey" data-search="E471 E 471 E-471 mono- diglycerides mono- diglycérides">
+        <div class="additive" role="listitem" data-category="grey" data-search="E471|E 471|E-471|mono- and diglycerides|mono- diglycerides|monoglycerides|diglycerides|mono- et diglycérides|mono- diglycérides|monoglycérides|diglycérides">
           <span class="code">E471</span>
           <span class="name en-only">Mono- and diglycerides of fatty acids</span>
           <span class="name fr-only">Mono- et diglycérides d'acides gras</span>
@@ -930,7 +1039,7 @@
           <span class="description fr-only">Courant dans le pain. Peut être d'huile végétale ou graisses.</span>
           <span class="description ar-only">شائع في الخبز. قد يكون من زيت نباتي أو دهون حيوانية.</span>
         </div>
-        <div class="additive" data-category="grey" data-search="E422 E 422 E-422 glycerol glycerine glycérol glycérine جليسرول">
+        <div class="additive" role="listitem" data-category="grey" data-search="E422|E 422|E-422|glycerol|glycerine|glycérol|glycérine|جليسرول">
           <span class="code">E422</span>
           <span class="name en-only">Glycerol / Glycerine</span>
           <span class="name fr-only">Glycérol / Glycérine</span>
@@ -939,7 +1048,7 @@
           <span class="description fr-only">Peut être synthétique, végétal ou de graisses animales.</span>
           <span class="description ar-only">قد يكون صناعياً، نباتياً، أو من الدهون الحيوانية.</span>
         </div>
-        <div class="additive" data-category="grey" data-search="natural flavours flavors flavouring arômes naturels نكهات طبيعية">
+        <div class="additive" role="listitem" data-category="grey" data-search="natural flavours|natural flavors|natural flavouring|natural flavoring|flavouring|flavoring|arômes naturels|نكهات طبيعية">
           <span class="code">-</span>
           <span class="name en-only">Natural Flavours / Flavourings</span>
           <span class="name fr-only">Arômes naturels</span>
@@ -948,7 +1057,7 @@
           <span class="description fr-only">Terme générique pouvant masquer des ingrédients d'origine animale.</span>
           <span class="description ar-only">مصطلح عام قد يخفي مكونات مشتقة من الحيوانات.</span>
         </div>
-        <div class="additive" data-category="grey" data-search="E570 E 570 E-570 fatty acids acides gras أحماض دهنية">
+        <div class="additive" role="listitem" data-category="grey" data-search="E570|E 570|E-570|fatty acids|acides gras|أحماض دهنية">
           <span class="code">E570</span>
           <span class="name en-only">Fatty Acids</span>
           <span class="name fr-only">Acides gras</span>
@@ -957,7 +1066,7 @@
           <span class="description fr-only">Peut être de plantes ou de graisse animale (suif).</span>
           <span class="description ar-only">قد يكون من النباتات أو الدهون الحيوانية.</span>
         </div>
-        <div class="additive" data-category="grey" data-search="E627 E 627 E-627 disodium guanylate guanylate disodique جوانيلات">
+        <div class="additive" role="listitem" data-category="grey" data-search="E627|E 627|E-627|disodium guanylate|guanylate disodique|جوانيلات">
           <span class="code">E627</span>
           <span class="name en-only">Disodium Guanylate</span>
           <span class="name fr-only">Guanylate disodique</span>
@@ -966,7 +1075,7 @@
           <span class="description fr-only">Souvent fongique/levure mais parfois dérivé poisson/viande.</span>
           <span class="description ar-only">غالباً فطري/خميرة لكن أحياناً مشتق من السمك/اللحوم.</span>
         </div>
-        <div class="additive" data-category="grey" data-search="E631 E 631 E-631 disodium inosinate inosinate disodique إينوسينات">
+        <div class="additive" role="listitem" data-category="grey" data-search="E631|E 631|E-631|disodium inosinate|inosinate disodique|إينوسينات">
           <span class="code">E631</span>
           <span class="name en-only">Disodium Inosinate</span>
           <span class="name fr-only">Inosinate disodique</span>
@@ -975,7 +1084,7 @@
           <span class="description fr-only">Souvent de viande/poisson. Peut être d'extrait de levure.</span>
           <span class="description ar-only">غالباً من اللحوم/السمك. قد يكون من مستخلص الخميرة.</span>
         </div>
-        <div class="additive" data-category="grey" data-search="E635 E 635 E-635 disodium ribonucleotides ribonucléotides ريبونوكليوتيدات">
+        <div class="additive" role="listitem" data-category="grey" data-search="E635|E 635|E-635|disodium ribonucleotides|disodium 5'-ribonucleotides|ribonucléotides|ريبونوكليوتيدات">
           <span class="code">E635</span>
           <span class="name en-only">Disodium 5'-Ribonucleotides</span>
           <span class="name fr-only">Ribonucléotides disodiques 5'</span>
@@ -984,7 +1093,7 @@
           <span class="description fr-only">Combinaison de E627 + E631. Vérifier la source.</span>
           <span class="description ar-only">مزيج من E627 + E631. تحقق من المصدر.</span>
         </div>
-        <div class="additive" data-category="grey" data-search="sugar bone char filtered usa beet cane sucre betterave canne شمندر">
+        <div class="additive" role="listitem" data-category="grey" data-search="sugar|bone char|beet sugar|cane sugar|sucre|betterave|canne|شمندر">
           <span class="code">-</span>
           <span class="name en-only">Sugar (in USA)</span>
           <span class="name fr-only">Sucre (aux USA)</span>
@@ -992,6 +1101,78 @@
           <span class="description en-only">Often filtered through bone char (cow bones) in the US. Beet/cane sugar elsewhere is usually fine.</span>
           <span class="description fr-only">Souvent filtré avec du charbon d'os aux USA. Betterave/canne ailleurs OK.</span>
           <span class="description ar-only">غالباً يصفى عبر فحم العظام في الولايات المتحدة. سكر الشمندر/القصب عادة بخير.</span>
+        </div>
+        <div class="additive" role="listitem" data-category="grey" data-search="E640|E 640|E-640|glycine|الجلايسين|غليسين">
+          <span class="code">E640</span>
+          <span class="name en-only">Glycine</span>
+          <span class="name fr-only">Glycine</span>
+          <span class="name ar-only">الجلايسين</span>
+          <span class="description en-only">Amino acid. Can be synthetic or derived from animal collagen and gelatine.</span>
+          <span class="description fr-only">Acide aminé. Peut être synthétique ou dérivé de collagène et gélatine animales.</span>
+          <span class="description ar-only">حمض أميني. قد يكون صناعياً أو مشتقاً من الكولاجين والجيلاتين الحيواني.</span>
+        </div>
+        <div class="additive" role="listitem" data-category="grey" data-search="E442|E 442|E-442|ammonium phosphatides|phosphatides d'ammonium|فوسفاتيدات الأمونيوم">
+          <span class="code">E442</span>
+          <span class="name en-only">Ammonium Phosphatides</span>
+          <span class="name fr-only">Phosphatides d'ammonium</span>
+          <span class="name ar-only">فوسفاتيدات الأمونيوم</span>
+          <span class="description en-only">Emulsifier usually made from rapeseed or soya lecithin; can occasionally be animal-derived.</span>
+          <span class="description fr-only">Émulsifiant généralement issu de lécithine de colza ou de soja ; peut rarement être d'origine animale.</span>
+          <span class="description ar-only">مستحلب غالباً من ليسيثين اللفت أو الصويا؛ قد يكون حيواني المصدر أحياناً.</span>
+        </div>
+        <div class="additive" role="listitem" data-category="grey" data-search="E430|E 430|E-430|E431|E 431|E-431|E432|E 432|E-432|E433|E 433|E-433|E434|E 434|E-434|E435|E 435|E-435|E436|E 436|E-436|polyoxyethylene stearates|polysorbates|polysorbate|stéarates de polyoxyéthylène|بولي أوكسي إيثيلين ستيرات|بوليسوربات">
+          <span class="code">E430–E436</span>
+          <span class="name en-only">Polyoxyethylene Stearates / Polysorbates</span>
+          <span class="name fr-only">Stéarates de polyoxyéthylène / Polysorbates</span>
+          <span class="name ar-only">بولي أوكسي إيثيلين ستيرات / بوليسوربات</span>
+          <span class="description en-only">Emulsifiers whose stearic acid may come from vegetable oil or animal fat.</span>
+          <span class="description fr-only">Émulsifiants dont l'acide stéarique peut provenir d'huile végétale ou de graisse animale.</span>
+          <span class="description ar-only">مستحلبات قد يأتي حمضها الستيريك من الزيت النباتي أو الدهون الحيوانية.</span>
+        </div>
+        <div class="additive" role="listitem" data-category="grey" data-search="E252|E 252|E-252|potassium nitrate|saltpetre|saltpeter|nitrate de potassium|salpêtre|نترات البوتاسيوم">
+          <span class="code">E252</span>
+          <span class="name en-only">Potassium Nitrate (Saltpetre)</span>
+          <span class="name fr-only">Nitrate de potassium (Salpêtre)</span>
+          <span class="name ar-only">نترات البوتاسيوم</span>
+          <span class="description en-only">Preservative. Usually synthetic, but can be derived from animal waste in some regions.</span>
+          <span class="description fr-only">Conservateur. Généralement synthétique, mais parfois dérivé de déjections animales.</span>
+          <span class="description ar-only">مادة حافظة. عادةً صناعية، لكنها قد تُشتق من فضلات الحيوانات في بعض المناطق.</span>
+        </div>
+        <div class="additive" role="listitem" data-category="grey" data-search="E415|E 415|E-415|xanthan gum|xanthan|gomme xanthane|xanthane|صمغ الزانثان|زانثان">
+          <span class="code">E415</span>
+          <span class="name en-only">Xanthan Gum</span>
+          <span class="name fr-only">Gomme xanthane</span>
+          <span class="name ar-only">صمغ الزانثان</span>
+          <span class="description en-only">Usually vegan (fermented plant sugars), but production methods can vary — verify if strict.</span>
+          <span class="description fr-only">Généralement végan (fermentation de sucres végétaux), mais les procédés varient — vérifiez si strict.</span>
+          <span class="description ar-only">عادةً نباتي (تخمير سكريات نباتية)، لكن طرق الإنتاج قد تختلف — تحقق إن كنت صارماً.</span>
+        </div>
+        <div class="additive" role="listitem" data-category="grey" data-search="E270|E 270|E-270|lactic acid|acide lactique|حمض اللاكتيك|حمض اللبنيك">
+          <span class="code">E270</span>
+          <span class="name en-only">Lactic Acid</span>
+          <span class="name fr-only">Acide lactique</span>
+          <span class="name ar-only">حمض اللاكتيك</span>
+          <span class="description en-only">Usually made by fermenting plant sugars (vegan), but can rarely be derived from dairy.</span>
+          <span class="description fr-only">Généralement obtenu par fermentation de sucres végétaux (végan), rarement issu de produits laitiers.</span>
+          <span class="description ar-only">غالباً من تخمير السكريات النباتية (نباتي)، لكنه نادراً ما يُشتق من الألبان.</span>
+        </div>
+        <div class="additive" role="listitem" data-category="grey" data-search="E325|E 325|E-325|E326|E 326|E-326|E327|E 327|E-327|sodium lactate|potassium lactate|calcium lactate|lactate de sodium|lactate de potassium|lactate de calcium|لاكتات الصوديوم|لاكتات البوتاسيوم|لاكتات الكالسيوم">
+          <span class="code">E325–E327</span>
+          <span class="name en-only">Sodium / Potassium / Calcium Lactate</span>
+          <span class="name fr-only">Lactate de sodium / potassium / calcium</span>
+          <span class="name ar-only">لاكتات الصوديوم / البوتاسيوم / الكالسيوم</span>
+          <span class="description en-only">Lactic acid salts. Usually plant-derived, but can occasionally come from dairy.</span>
+          <span class="description fr-only">Sels d'acide lactique. Généralement végétaux, parfois issus de produits laitiers.</span>
+          <span class="description ar-only">أملاح حمض اللاكتيك. غالباً نباتية، وقد تأتي أحياناً من الألبان.</span>
+        </div>
+        <div class="additive" role="listitem" data-category="grey" data-search="E470|E 470|E-470|stearates|sodium stearate|potassium stearate|calcium stearate|magnesium stearate|stearic acid|stéarates|stéarate de sodium|stéarate de potassium|stéarate de calcium|stéarate de magnésium|acide stéarique|ستيرات الصوديوم|ستيرات البوتاسيوم|ستيرات الكالسيوم|ستيرات المغنيسيوم|حمض الستيريك">
+          <span class="code">E470</span>
+          <span class="name en-only">Stearates (Sodium / Potassium / Calcium)</span>
+          <span class="name fr-only">Stéarates (sodium / potassium / calcium)</span>
+          <span class="name ar-only">الستيرات (الصوديوم / البوتاسيوم / الكالسيوم)</span>
+          <span class="description en-only">Often plant-based, but can be derived from animal fats. Check the source.</span>
+          <span class="description fr-only">Souvent végétaux, mais peuvent provenir de graisses animales. Vérifiez la source.</span>
+          <span class="description ar-only">غالباً نباتية، لكنها قد تُشتق من الدهون الحيوانية. تحقق من المصدر.</span>
         </div>
       </div>
     </section>
@@ -1025,9 +1206,15 @@
     </div>
   </div>
 
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="liveAnnouncer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
   <script>
     let currentLang = 'en';
     let searchDebounceTimer;
+    let lastStatus = null;
+    let lastResult = null;
+    let toastTimer;
 
     // EXPANDED Hidden list of obvious non-vegan ingredients
     const hiddenRedList = {
@@ -1036,9 +1223,9 @@
         'sausage', 'sausages', 'salami', 'pepperoni', 'prosciutto', 'chorizo', 'steak', 'burger', 'meatball',
         'turkey', 'duck', 'goose', 'quail', 'rabbit', 'venison', 'bison', 'buffalo', 'boar',
         'egg', 'eggs', 'egg yolk', 'egg white', 'egg whites', 'yolk', 'yolks', 'albumin', 'albumen', 
-        'ovo', 'lecithin', 'egg powder', 'dried egg', 'egg protein', 'ovoalbumin',
-        'milk', 'dairy', 'butter', 'cheese', 'cream', 'yogurt', 'yoghurt', 'kefir', 'curd', 'whey',
-        'casein', 'caseinate', 'lactose', 'lactalbumin', 'lactoglobulin', 'milk powder', 'milk protein',
+        'ovo', 'egg powder', 'dried egg', 'egg protein', 'ovoalbumin',
+        'milk', 'dairy', 'butter', 'cheese', 'cream', 'yogurt', 'yoghurt', 'kefir', 'curd',
+        'lactalbumin', 'lactoglobulin', 'milk powder', 'milk protein',
         'skim milk', 'whole milk', 'milk fat', 'butter fat', 'buttermilk', 'cream cheese', 'cottage cheese',
         'sour cream', 'heavy cream', 'whipping cream', 'ice cream', 'milk solids', 'nonfat milk',
         'condensed milk', 'evaporated milk', 'dried milk', 'malted milk', 'goat milk', 'sheep milk',
@@ -1060,11 +1247,9 @@
         'shellac', 'carmine', 'cochineal', 'natural red 4', 'e120',
         'lanolin', 'wool fat', 'wool grease', 'wool wax', 'wool alcohol',
         'vitamin d3', 'vitamin d 3', 'cholecalciferol', 'vitamin d-3', 'D3 vitamin',
-        'isinglass', 'castoreum', 'civet', 'ambergris', 'musk', 'musk oil',
+        'civet', 'ambergris', 'musk', 'musk oil',
         'lysozyme', 'cysteine', 'l-cysteine', 'l cysteine', 'cystine', 'cystein',
-        'mono and diglycerides', 'monoglycerides', 'diglycerides', 'E471', 'E 471',
-        'calcium stearate', 'magnesium stearate', 'stearic acid', 'stearate',
-        'lactitol', 'e966', 'e 966', 'lactose', 'lactulose',
+                'lactitol', 'e966', 'e 966', 'lactulose',
         'feather', 'feathers', 'down', 'keratin', 'animal hair', 'hog hair', 'duck feather',
         'silk', 'sericin', 'fibroin', 'wool', 'cashmere', 'angora', 'mohair', 'alpaca',
         'leather', 'suede', 'fur', 'hide', 'skin', 'pelt'
@@ -1076,7 +1261,7 @@
         'œuf', 'oeuf', 'œufs', 'oeufs', 'jaune d\'œuf', 'jaune d\'oeuf', 'blanc d\'œuf', 'blanc d\'oeuf',
         'jaunes d\'œufs', 'jaunes d\'oeufs', 'blancs d\'œufs', 'blancs d\'oeufs', 'albumine', 'ovo',
         'lait', 'produits laitiers', 'beurre', 'fromage', 'crème', 'yaourt', 'yogourt', 'yaourts', 
-        'yogourts', 'kéfir', 'petit-lait', 'lactosérum', 'caséine', 'caséinate', 'caséinates', 'lactose',
+        'yogourts', 'kéfir',
         'poudre de lait', 'protéine de lait', 'matière grasse du lait', 'lait écrémé', 'lait entier',
         'lait condensé', 'lait évaporé', 'crème fraîche', 'crème épaisse', 'glace', 'glaces',
         'fromage à la crème', 'fromage blanc', 'lait de chèvre', 'lait de brebis',
@@ -1102,11 +1287,9 @@
         'gomme laque', 'carmin', 'cochenille', 'acide carminique', 'rouge naturel 4', 'E120',
         'lanoline', 'gras de laine', 'cire de laine', 'alcool de laine',
         'vitamine d3', 'vitamine d 3', 'cholécalciférol', 'vitamine D3', 'D3 vitamine',
-        'ichtyocolle', 'castoréum', 'castoreum', 'musc', 'ambre gris',
+        'musc', 'ambre gris',
         'lysozyme', 'cystéine', 'L-cystéine', 'cystine', 'cystéine L',
-        'mono et diglycérides', 'monoglycérides', 'diglycérides', 'E471', 'E 471',
-        'stéarate de calcium', 'stéarate de magnésium', 'acide stéarique',
-        'lactitol', 'E966', 'E 966', 'lactose', 'lactulose'
+                'lactitol', 'E966', 'E 966', 'lactulose'
       ],
       ar: [
         'لحم', 'لحوم', 'لحمة', 'لحومية', 'بقر', 'بقري', 'خنزير', 'خنزيري', 'دجاج', 'دجاجة', 'دجاجي',
@@ -1115,7 +1298,7 @@
         'بيض', 'بياض', 'صفار', 'صفار البيض', 'بياض البيض', 'ألبومين', 'ألبومن', 'بروتين البيض',
         'حليب', 'ألبان', 'البان', 'زبدة', 'سمن', 'سمنة', 'سمن بلدي', 'جبن', 'جبنة', 'أجبان',
         'قشطة', 'لبن', 'زبادي', 'روب', 'كفير', 'رايب', 'لبنة', 'شنينة',
-        'شرش', 'مطحلب', 'وحل', 'خثارة', 'كازين', 'كازينات', 'لاكتوز', 'سكر الحليب',
+        'خثارة',
         'بروتين الحليب', 'دسم الحليب', 'سمن حيواني', 'زبدة الحليب',
         'عسل', 'عسل النحل', 'عسل نحل', 'عسل خام', 'حبوب اللقاح', 'غذاء ملكات النحل', 'غذاء الملكات',
         'بروبوليس', 'صمغ النحل', 'شمع العسل', 'شمع النحل', 'شمع', 'قرص العسل', 'أقراص العسل',
@@ -1136,12 +1319,98 @@
         'شمع العسل', 'شيلاك', 'كارمين', 'قرمزي', 'أحمر طبيعي 4', 'E120',
         'لانولين', 'دهن صوف', 'شمع صوف', 'كحول صوفي',
         'فيتامين د3', 'فيتامين د 3', 'كوليكالسيفيرول', 'فيتامين د٣',
-        'ايسينجلاس', 'كاستوريوم', 'مسك', 'عنبر', 'ليتروليز', 'ليزوزيم',
+        'مسك', 'عنبر', 'ليتروليز', 'ليزوزيم',
         'سيستين', 'إل-سيستين', 'سيستين حيواني', 'ريبونوكلييز',
-        'مونو داي غليسرايد', 'داي غليسرايد', 'E471', 'E 471',
-        'ستيرات كالسيوم', 'ستيرات مغنيسيوم', 'حمض ستيريك',
-        'لاكتيتول', 'E966', 'E 966', 'لاكتوز', 'لاكتيولوز'
+                'لاكتيتول', 'E966', 'E 966', 'لاكتيولوز'
       ]
+    };
+
+
+    // Vegan compound masking — prevents false positives like "coconut milk" → "milk"
+    const veganCompounds = {
+      en: [
+        "coconut milk", "coconut milk powder", "coconut cream", "cream of coconut", "coconut butter",
+        "coconut yogurt", "coconut oil", "coconut water", "coconut flakes", "coconut fat",
+        "almond milk", "almond butter", "almond oil", "almond paste",
+        "oat milk", "soy milk", "soy milk powder", "soy lecithin", "soy yogurt", "soy protein", "soy sauce",
+        "rice milk", "cashew milk", "cashew butter", "hemp milk", "plant milk", "plant-based milk",
+        "peanut butter", "peanut oil", "sunflower butter", "sunflower lecithin", "rapeseed lecithin", "canola lecithin",
+        "cocoa butter", "shea butter", "shea oil", "apple butter", "mango butter",
+        "vegan butter", "vegan cheese", "vegan cream", "vegan milk", "vegan yogurt",
+        "vegetable oil", "vegetable fat", "vegetable glycerin", "vegetable glycerine", "vegetable broth", "vegetable stock",
+        "yeast extract", "cocoa mass", "cocoa liquor"
+      ],
+      fr: [
+        "lait de coco", "lait d'amande", "lait d'avoine", "lait de soja", "lait de riz", "lait de cajou", "lait de chanvre", "lait végétal",
+        "crème de coco", "beurre de coco", "beurre de cacao", "beurre de karité", "beurre d'arachide", "beurre d'amande",
+        "beurre de cajou", "beurre de tournesol", "beurre végétal",
+        "huile de coco", "huile d'arachide", "huile d'amande", "huile de soja", "huile de tournesol", "huile de colza",
+        "yaourt de soja", "yaourt de coco", "yaourt végétal", "fromage végétal",
+        "lécithine de soja", "lécithine de tournesol", "protéine de soja", "sauce soja",
+        "pâte d'amande", "extrait de levure", "bouillon de légumes"
+      ],
+      ar: [
+        "حليب جوز الهند", "حليب اللوز", "حليب الصويا", "حليب الشوفان", "حليب الأرز", "حليب الكاجو", "حليب القنب", "حليب نباتي",
+        "زيت جوز الهند", "كريمة جوز الهند", "زبدة الفول السوداني", "زبدة الكاكاو", "زبدة الشيا", "زبدة نباتية",
+        "جبن نباتي", "كريمة نباتية", "ليسيثين الصويا", "ليسيثين دوار الشمس", "مستخلص الخميرة", "مرق الخضار"
+      ]
+    };
+
+    const uiText = {
+      en: {
+        title: "🐰 Vegan Additives Checker — Results",
+        statusLabel: "Status",
+        hiddenLabel: "Other animal-derived terms found",
+        redLabel: "Flagged as definitely animal",
+        orangeLabel: "Hidden animal ingredients",
+        greyLabel: "Grey area — verify source",
+        tracesLabel: "Trace warning",
+        noFlagged: "No flagged ingredients found in the database.",
+        footer: "⚠️ Reference only — always verify the original product label.",
+        nothingToCopy: "Nothing to copy yet — paste an ingredients list first",
+        copied: "Results copied to clipboard!",
+        copyFailed: "Could not copy results",
+        shareTitle: "Vegan Additives Checker",
+        shared: "Results shared!",
+        shareCopied: "Sharing isn't available — results copied instead",
+        cleared: "Cleared"
+      },
+      fr: {
+        title: "🐰 Vérificateur d'Additifs Vegan — Résultats",
+        statusLabel: "Statut",
+        hiddenLabel: "Autres termes d'origine animale détectés",
+        redLabel: "Signalés comme définitivement animaux",
+        orangeLabel: "Ingrédients animaux cachés",
+        greyLabel: "Zone grise — vérifier la source",
+        tracesLabel: "Avertissement de traces",
+        noFlagged: "Aucun ingrédient signalé trouvé dans la base de données.",
+        footer: "⚠️ Référence uniquement — vérifiez toujours l'étiquette du produit original.",
+        nothingToCopy: "Rien à copier — collez d'abord une liste d'ingrédients",
+        copied: "Résultats copiés dans le presse-papiers !",
+        copyFailed: "Impossible de copier les résultats",
+        shareTitle: "Vérificateur d'Additifs Vegan",
+        shared: "Résultats partagés !",
+        shareCopied: "Partage indisponible — résultats copiés à la place",
+        cleared: "Effacé"
+      },
+      ar: {
+        title: "🐰 مدقق المكونات النباتية — النتائج",
+        statusLabel: "الحالة",
+        hiddenLabel: "مصطلحات أخرى مشتقة من الحيوانات",
+        redLabel: "مُشار إليها كحيوانية بالتأكيد",
+        orangeLabel: "مكونات حيوانية مخفية",
+        greyLabel: "منطقة رمادية — تحقق من المصدر",
+        tracesLabel: "تحذير آثار",
+        noFlagged: "لم يتم العثور على مكونات مُشار إليها في قاعدة البيانات.",
+        footer: "⚠️ مرجع فقط — تحقق دائماً من ملصق المنتج الأصلي.",
+        nothingToCopy: "لا شيء لنسخه — الصق قائمة المكونات أولاً",
+        copied: "تم نسخ النتائج إلى الحافظة!",
+        copyFailed: "تعذر نسخ النتائج",
+        shareTitle: "مدقق المكونات النباتية",
+        shared: "تمت مشاركة النتائج!",
+        shareCopied: "المشاركة غير متاحة — تم نسخ النتائج بدلاً من ذلك",
+        cleared: "تم المسح"
+      }
     };
 
     const translations = {
@@ -1261,49 +1530,90 @@
       }
     };
 
-    // Trace warning patterns
+    // Trace warning patterns (cross-contamination warnings, not ingredients)
     const tracePatterns = {
       en: [
-        /\bmay\s+contain\b/i,
-        /\btraces?\s+of\b/i,
-        /\bproduced\s+in\s+a\s+facility\b/i,
-        /\bmade\s+in\s+a\s+factory\b/i,
-        /\bprocessed\s+in\s+a\s+plant\b/i,
-        /\bcontains\s+traces\b/i
+        /may\s+contain/i,
+        /traces?\s+of/i,
+        /produced\s+in\s+a\s+facility/i,
+        /made\s+in\s+a\s+factory/i,
+        /processed\s+in\s+a\s+plant/i,
+        /contains\s+traces/i,
+        /may\s+be\s+present/i
       ],
       fr: [
-        /\bpeut\s+contenir\b/i,
-        /\btraces?\s+de\b/i,
-        /\bfabriqué\s+dans\s+un\s+atelier\b/i,
-        /\bfabriqué\s+dans\s+une\s+usine\b/i,
-        /\bpourrait\s+contenir\b/i
+        /peut\s+contenir/i,
+        /pourrait\s+contenir/i,
+        /traces?\s+de/i,
+        /fabriqué\s+dans\s+un\s+atelier/i,
+        /fabriqué\s+dans\s+une\s+usine/i
       ],
       ar: [
-        /\bقد\s+يحتوي\s+على?\b/i,
-        /\bآثار\s+من\b/i,
-        /\bمصنع\s+في\s+منشأة\b/i,
-        /\bيحتوي\s+على\s+آثار\b/i
+        /قد\s+يحتوي\s+على?/i,
+        /قد\s+تحتوي\s+على?/i,
+        /آثار\s+من/i,
+        /مصنع\s+في\s+منشأة/i,
+        /يحتوي\s+على\s+آثار/i
       ]
     };
 
+    const traceStripPatterns = {
+      en: [
+        /may\s+contain[^.;\n]*/gi,
+        /contains?\s+traces[^.;\n]*/gi,
+        /traces?\s+of[^.;\n]*/gi,
+        /produced\s+in\s+a\s+facility[^.;\n]*/gi,
+        /made\s+in\s+a\s+factory[^.;\n]*/gi,
+        /processed\s+in\s+a\s+plant[^.;\n]*/gi,
+        /may\s+be\s+present[^.;\n]*/gi
+      ],
+      fr: [
+        /peut\s+contenir[^.;\n]*/gi,
+        /pourrait\s+contenir[^.;\n]*/gi,
+        /traces?\s+de[^.;\n]*/gi,
+        /fabriqué\s+dans\s+un[^.;\n]*/gi,
+        /fabriqué\s+dans\s+une[^.;\n]*/gi
+      ],
+      ar: [
+        /قد\s+يحتوي\s+على?[^.;\n]*/gi,
+        /قد\s+تحتوي\s+على?[^.;\n]*/gi,
+        /آثار\s+من[^.;\n]*/gi,
+        /مصنع\s+في\s+منشأة[^.;\n]*/gi,
+        /يحتوي\s+على\s+آثار[^.;\n]*/gi
+      ]
+    };
+
+    function stripTracePhrases(text) {
+      const patterns = traceStripPatterns[currentLang] || traceStripPatterns.en;
+      let result = text;
+      patterns.forEach(pattern => {
+        result = result.replace(pattern, ' ');
+      });
+      return result;
+    }
+
     function toggleSettings() {
-      document.getElementById('settingsPanel').classList.toggle('open');
+      const panel = document.getElementById('settingsPanel');
+      const toggle = document.querySelector('.settings-toggle');
+      const isOpen = panel.classList.toggle('open');
+      if (toggle) toggle.setAttribute('aria-expanded', String(isOpen));
     }
 
     function setLanguage(lang) {
       currentLang = lang;
       document.body.setAttribute("data-lang", lang);
-      
+      document.documentElement.setAttribute("lang", lang);
+      document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+
       const textarea = document.getElementById("ingredientsInput");
       if (textarea) {
         textarea.placeholder = translations[lang].placeholder;
       }
-      
-      document.querySelectorAll('.setting-group .btn').forEach(btn => {
-        btn.classList.remove('active');
-        if (btn.getAttribute('onclick').includes(`'${lang}'`)) {
-          btn.classList.add('active');
-        }
+
+      document.querySelectorAll('.setting-group .btn[data-lang]').forEach(btn => {
+        const isActive = btn.getAttribute('data-lang') === lang;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
       });
 
       const input = document.getElementById("ingredientsInput");
@@ -1314,14 +1624,11 @@
 
     function setTheme(themeName) {
       document.body.className = themeName;
-      
-      document.querySelectorAll('.setting-group .btn').forEach(btn => {
-        if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes('theme-')) {
-          btn.classList.remove('active');
-          if (btn.getAttribute('onclick').includes(themeName)) {
-            btn.classList.add('active');
-          }
-        }
+
+      document.querySelectorAll('.setting-group .btn[data-theme]').forEach(btn => {
+        const isActive = btn.getAttribute('data-theme') === themeName;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
       });
     }
 
@@ -1333,104 +1640,149 @@
       return text.replace(/([eE])\s*[-.]?\s*(\d{3,4})/g, '$1$2');
     }
 
+    function buildTermPattern(term) {
+      return new RegExp('(?<![\\p{L}\\p{N}])' + escapeRegex(term) + '(?![\\p{L}\\p{N}])', 'iu');
+    }
+
+    function maskVeganCompounds(text) {
+      let masked = text;
+      const compounds = (veganCompounds[currentLang] || veganCompounds.en)
+        .slice()
+        .sort((a, b) => b.length - a.length);
+      for (const phrase of compounds) {
+        const normalizedPhrase = normalizeENumber(phrase.toLowerCase());
+        const pattern = new RegExp('(?<![\\p{L}\\p{N}])' + escapeRegex(normalizedPhrase) + '(?![\\p{L}\\p{N}])', 'gu');
+        masked = masked.replace(pattern, ' ');
+      }
+      return masked;
+    }
+
     function detectTraces(text) {
       const patterns = tracePatterns[currentLang] || tracePatterns.en;
       return patterns.some(pattern => pattern.test(text));
     }
 
-    function checkHiddenRedList(text) {
-      const normalizedText = ' ' + text.toLowerCase() + ' ';
+    function findHiddenRedMatches(text) {
       const list = hiddenRedList[currentLang] || hiddenRedList.en;
-      
+      const matches = [];
       for (const ingredient of list) {
-        const pattern = new RegExp(`\\b${escapeRegex(ingredient.toLowerCase())}\\b`, 'i');
-        if (pattern.test(normalizedText)) {
-          return true;
+        const normalizedTerm = normalizeENumber(ingredient.toLowerCase());
+        if (buildTermPattern(normalizedTerm).test(text)) {
+          matches.push(ingredient);
         }
       }
-      return false;
+      return matches;
+    }
+
+    function getLocalizedText(el, selector) {
+      const node = el.querySelector(`${selector}.${currentLang}-only`);
+      return node ? node.textContent.trim() : '';
+    }
+
+    function describeRows(rows) {
+      return rows.map(row => {
+        const codeNode = row.querySelector('.code');
+        return {
+          code: codeNode ? codeNode.textContent.trim() : '',
+          name: getLocalizedText(row, '.name'),
+          description: getLocalizedText(row, '.description')
+        };
+      });
     }
 
     function checkIngredients(rawText) {
       if (!rawText.trim()) {
         clearHighlights();
         hideStatus();
+        lastResult = null;
         return 0;
       }
 
-      const normalizedText = normalizeENumber(rawText.toLowerCase());
-      const foundInHiddenList = checkHiddenRedList(rawText);
-      
-      let foundRed = false;
-      let foundOrange = false;
-      let foundGrey = false;
+      const strippedText = stripTracePhrases(rawText.toLowerCase());
+      const normalizedText = normalizeENumber(strippedText);
+      const maskedText = maskVeganCompounds(normalizedText);
+      const hiddenMatches = findHiddenRedMatches(maskedText);
+
+      const matched = { red: [], orange: [], grey: [] };
 
       document.querySelectorAll(".additive").forEach((row) => {
         const category = row.getAttribute("data-category");
         const searchTerms = row.getAttribute("data-search") || "";
-        const allContent = searchTerms.toLowerCase();
-        
-        let isMatch = false;
+        const phrases = searchTerms.split("|").map(t => t.trim().toLowerCase()).filter(Boolean);
 
-        const eNumberMatches = allContent.match(/\bE\d{3,4}\b/gi) || [];
-        for (const eNum of eNumberMatches) {
-          const pattern = new RegExp(`\\b${escapeRegex(eNum)}\\b`, "i");
-          if (pattern.test(normalizedText)) {
+        let isMatch = false;
+        for (const phrase of phrases) {
+          const normalizedPhrase = normalizeENumber(phrase);
+          if (buildTermPattern(normalizedPhrase).test(maskedText)) {
             isMatch = true;
             break;
           }
         }
 
-        if (!isMatch) {
-          const terms = allContent.split(/\s+/).filter(t => t.length > 2);
-          for (const term of terms) {
-            if (term.length <= 4) {
-              if (new RegExp(`\\b${escapeRegex(term)}\\b`, "i").test(normalizedText)) {
-                isMatch = true;
-                break;
-              }
-            } else {
-              if (normalizedText.includes(term)) {
-                isMatch = true;
-                break;
-              }
-            }
-          }
-        }
-
         row.classList.remove("matched-red", "matched-orange", "matched-grey", "dimmed");
-        
+
         if (isMatch) {
           if (category === "red") {
             row.classList.add("matched-red");
-            foundRed = true;
+            matched.red.push(row);
           } else if (category === "orange") {
             row.classList.add("matched-orange");
-            foundOrange = true;
+            matched.orange.push(row);
           } else if (category === "grey") {
             row.classList.add("matched-grey");
-            foundGrey = true;
+            matched.grey.push(row);
           }
         } else {
           row.classList.add("dimmed");
         }
       });
 
+      const rowTerms = matched.red
+        .concat(matched.orange)
+        .concat(matched.grey)
+        .reduce((acc, row) => acc.concat((row.getAttribute("data-search") || "").toLowerCase().split("|")), [])
+        .map(t => normalizeENumber(t.trim()));
+      const extraHiddenMatches = hiddenMatches.filter(m => !rowTerms.includes(normalizeENumber(m.toLowerCase())));
+
       const hasTraces = detectTraces(rawText);
-      
-      if (foundInHiddenList || foundRed) {
-        showStatus('red');
-      } else if (foundOrange) {
-        showStatus('orange');
-      } else if (foundGrey) {
-        showStatus('blue');
+
+      let status;
+      if (hiddenMatches.length || matched.red.length) {
+        status = "red";
+      } else if (matched.orange.length) {
+        status = "orange";
+      } else if (matched.grey.length) {
+        status = "blue";
       } else if (hasTraces) {
-        showStatus('yellow');
+        status = "yellow";
       } else {
-        showStatus('green');
+        status = "green";
       }
 
-      return { hidden: foundInHiddenList, red: foundRed, orange: foundOrange, grey: foundGrey };
+      lastResult = {
+        status,
+        hasTraces,
+        hiddenMatches: extraHiddenMatches,
+        red: describeRows(matched.red),
+        orange: describeRows(matched.orange),
+        grey: describeRows(matched.grey)
+      };
+
+      showStatus(status);
+
+      return {
+        hidden: hiddenMatches.length > 0,
+        red: matched.red.length > 0,
+        orange: matched.orange.length > 0,
+        grey: matched.grey.length > 0
+      };
+    }
+
+    function announce(text) {
+      const announcer = document.getElementById('liveAnnouncer');
+      if (!announcer) return;
+      announcer.textContent = '';
+      setTimeout(() => { announcer.textContent = text; }, 50);
     }
 
     function showStatus(status) {
@@ -1439,18 +1791,25 @@
       const main = document.getElementById('statusMain');
       const confidence = document.getElementById('statusConfidence');
       const warning = document.getElementById('statusWarning');
-      
+
       const t = translations[currentLang].status[status];
-      
+
       banner.className = `status-banner show ${status}`;
       icon.textContent = t.icon;
       main.textContent = t.text;
       confidence.textContent = t.confidence;
       warning.textContent = t.warning;
+
+      const summary = `${t.text}. ${t.confidence}. ${t.warning}`;
+      if (summary !== lastStatus) {
+        lastStatus = summary;
+        announce(summary);
+      }
     }
 
     function hideStatus() {
       document.getElementById('statusBanner').classList.remove('show');
+      lastStatus = null;
     }
 
     function clearHighlights() {
@@ -1459,13 +1818,136 @@
       });
     }
 
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      clearTimeout(toastTimer);
+      toast.textContent = message;
+      toast.classList.add('show');
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function buildResultsText() {
+      const ui = uiText[currentLang] || uiText.en;
+      if (!lastResult) return null;
+
+      const statusInfo = translations[currentLang].status[lastResult.status];
+      const lines = [];
+      lines.push(ui.title);
+      lines.push('');
+      lines.push(`${ui.statusLabel}: ${statusInfo.icon} ${statusInfo.text} (${statusInfo.confidence})`);
+
+      if (lastResult.hiddenMatches.length) {
+        lines.push('');
+        lines.push(ui.hiddenLabel + ':');
+        lines.push('• ' + lastResult.hiddenMatches.join(', '));
+      }
+
+      const sections = [
+        [lastResult.red, ui.redLabel],
+        [lastResult.orange, ui.orangeLabel],
+        [lastResult.grey, ui.greyLabel]
+      ];
+      sections.forEach(([rows, label]) => {
+        if (rows.length) {
+          lines.push('');
+          lines.push(label + ':');
+          rows.forEach(r => {
+            const code = r.code && r.code !== '-' ? r.code + ' — ' : '';
+            lines.push(`• ${code}${r.name}: ${r.description}`);
+          });
+        }
+      });
+
+      if (lastResult.hasTraces) {
+        lines.push('');
+        lines.push(`${ui.tracesLabel}: ${translations[currentLang].status.yellow.warning}`);
+      }
+
+      if (!lastResult.hiddenMatches.length && !lastResult.red.length && !lastResult.orange.length && !lastResult.grey.length) {
+        lines.push('');
+        lines.push(ui.noFlagged);
+      }
+
+      lines.push('');
+      lines.push(ui.footer);
+      return lines.join('\n');
+    }
+
+    function legacyCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text)
+          .then(() => true)
+          .catch(() => legacyCopy(text));
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    function copyResults() {
+      const ui = uiText[currentLang] || uiText.en;
+      const text = buildResultsText();
+      if (!text) {
+        showToast(ui.nothingToCopy);
+        return;
+      }
+      copyTextToClipboard(text).then(ok => {
+        showToast(ok ? ui.copied : ui.copyFailed);
+      });
+    }
+
+    function shareResults() {
+      const ui = uiText[currentLang] || uiText.en;
+      const text = buildResultsText();
+      if (!text) {
+        showToast(ui.nothingToCopy);
+        return;
+      }
+      if (navigator.share) {
+        navigator.share({ title: ui.shareTitle, text })
+          .then(() => showToast(ui.shared))
+          .catch((err) => {
+            if (err && err.name === 'AbortError') return;
+            copyTextToClipboard(text).then(ok => {
+              showToast(ok ? ui.shareCopied : ui.copyFailed);
+            });
+          });
+      } else {
+        copyTextToClipboard(text).then(ok => {
+          showToast(ok ? ui.shareCopied : ui.copyFailed);
+        });
+      }
+    }
+
     function clearScanner() {
       const input = document.getElementById("ingredientsInput");
       if (input) {
         input.value = "";
         clearHighlights();
         hideStatus();
+        lastResult = null;
+        const announcer = document.getElementById('liveAnnouncer');
+        if (announcer) announcer.textContent = '';
         input.focus();
+        const ui = uiText[currentLang] || uiText.en;
+        showToast(ui.cleared);
       }
     }
 
@@ -1481,7 +1963,19 @@
       if (input) {
         input.addEventListener("input", handleInput);
       }
-      
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const panel = document.getElementById('settingsPanel');
+          const toggle = document.querySelector('.settings-toggle');
+          if (panel && panel.classList.contains('open')) {
+            panel.classList.remove('open');
+            if (toggle) toggle.setAttribute('aria-expanded', 'false');
+            if (toggle) toggle.focus();
+          }
+        }
+      });
+
       setLanguage("en");
       setTheme("theme-dark");
     });
